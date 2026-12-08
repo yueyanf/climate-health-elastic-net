@@ -1,0 +1,56 @@
+variable,description,unit_in_county_data_2022,transformation_in_county_data_2022_model,source
+FIPS,5-digit county FIPS code,-,-,-
+county_name,County name,-,-,CDC PLACES
+StateAbbr,State abbreviation (AK and HI are excluded in all analyses),-,-,CDC PLACES
+Year,Data year (2022),-,-,-
+CHD_CrudePrev,Coronary heart disease: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+STROKE_CrudePrev,Stroke: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+DIABETES_CrudePrev,Diabetes: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+OBESITY_CrudePrev,Obesity: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+CASTHMA_CrudePrev,Current asthma: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+COPD_CrudePrev,Chronic obstructive pulmonary disease: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+ARTHRITIS_CrudePrev,Arthritis: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+CANCER_CrudePrev,Cancer: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+DEPRESSION_CrudePrev,Depression: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+MHLTH_CrudePrev,Frequent mental distress: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+COGNITION_CrudePrev,Cognitive disability: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+SLEEP_CrudePrev,Short sleep duration: crude prevalence among adults (main outcome),%,"log(value/100), then z-score",CDC PLACES
+CHD_AdjPrev,Coronary heart disease: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+STROKE_AdjPrev,Stroke: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+DIABETES_AdjPrev,Diabetes: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+OBESITY_AdjPrev,Obesity: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+CASTHMA_AdjPrev,Current asthma: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+COPD_AdjPrev,Chronic obstructive pulmonary disease: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+ARTHRITIS_AdjPrev,Arthritis: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+CANCER_AdjPrev,Cancer: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+DEPRESSION_AdjPrev,Depression: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+MHLTH_AdjPrev,Frequent mental distress: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+COGNITION_AdjPrev,Cognitive disability: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+SLEEP_AdjPrev,Short sleep duration: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
+New_Risk perception index,"Climate risk perception index: unweighted mean of five YCOM indicators (experience, future generations, harm to the U.S., personal harm, timing of impacts)",% of adults,z-score,YCOM 2022
+Belief_exp,YCOM: personally experienced global warming (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+RiskPerceptions_futuregen,YCOM: perceived harm to future generations (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+RiskPerceptions_harmus,YCOM: perceived harm to people in the U.S. (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+RiskPerceptions_personal,YCOM: perceived personal harm (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+RiskPerceptions_timing,YCOM: perceived timing of climate change impacts (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+EP_POV150,Persons below 150% of the federal poverty threshold,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_UNEMP,Civilian labor force (16+) unemployed,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_HBURD,"Housing cost burden (income < $75,000, 30%+ of income on housing)",%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_NOHSDP,Persons 25+ with no high school diploma,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_UNINSUR,No health insurance,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_AGE65,Persons aged 65 and older,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_DISABL,Civilian noninstitutionalized population with a disability,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_SNGPNT,Single-parent households with children under 18,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_MINRTY,Racial and ethnic minority status,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_MUNIT,Housing in structures with 10+ units,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_MOBILE,Mobile homes,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_CROWD,Occupied housing units with more people than rooms,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+EP_NOVEH,Households with no vehicle,%,"value/100, then z-score",CDC/ATSDR SVI 2022
+Extreme_Cold_Disaster_DURATION_HOURS,Extreme cold: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Extreme_Heat_Disaster_DURATION_HOURS,Extreme heat: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Floods_Disaster_DURATION_HOURS,Floods: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Precipitation_Extremes_Disaster_DURATION_HOURS,Precipitation: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Tropical_cyclones_Disaster_DURATION_HOURS,Tropical cyclones: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Wildfires_Disaster_DURATION_HOURS,Wildfires: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Winter_Storms_Disaster_DURATION_HOURS,Winter storms: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database
+Severe_convective_storms_Disaster_DURATION_HOURS,Severe convective storms: cumulative event duration in 2022,hours,z-score,NOAA Storm Events Database

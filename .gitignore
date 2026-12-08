@@ -1,0 +1,13 @@
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+# macOS
+.DS_Store
+# Results are re-created by the scripts
+output/
+# County shapefile (download separately, see README)
+data/shapefiles/
+# County data are not redistributed (build them from the public sources, see README)
+data/county_data_2022.csv
+data/county_data_2022_model.csv
