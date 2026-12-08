@@ -47,7 +47,7 @@ dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 DROP_STATES <- c("AK", "HI")     # same exclusion as the model sample
 FONT        <- "Arial"
 BORDER_COL  <- "grey35"          # county border colour
-LEGEND_TITLE <- "Predicted health burden"
+LEGEND_TITLE <- "Health burden score"
 
 # Legend layout options:
 #   "below"  : legend in two rows, centred under each map (recommended)
