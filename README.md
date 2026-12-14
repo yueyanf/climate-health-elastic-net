@@ -24,42 +24,49 @@ climate-health-elastic-net/
 ├── LICENSE                      MIT licence (code)
 ├── climate-health-elastic-net.Rproj
 ├── data/
-│   ├── data_dictionary.csv          description of every column the scripts need
-│   ├── county_data_2022.csv         NOT included (build it, see "Data")
-│   ├── county_data_2022_model.csv   NOT included (created by step 01)
-│   ├── Ruralurbancontinuumcodes2023.csv                  NOT included (download, see below; step 09b)
-│   ├── NOAA_disaster_9types_county_by_year_2018_2022.csv NOT included (build it, see below; step 15)
-│   └── shapefiles/                  county boundaries (download, see below)
+│   ├── data_dictionary.csv                               description of every column the scripts need
+│   ├── county_data_2022_public.csv                       merged county data WITHOUT the YCOM estimates (included)
+│   ├── NOAA_disaster_9types_county_by_year_2018_2022.csv Storm Events durations by county and year (included; step 15)
+│   ├── Ruralurbancontinuumcodes2023.csv                  USDA ERS Rural-Urban Continuum Codes 2023 (included; step 09b)
+│   ├── YCOM_county.csv                                   NOT included (download, see "Data")
+│   ├── county_data_2022.csv                              created by step 00 (public file + YCOM)
+│   ├── county_data_2022_model.csv                        created by step 01
+│   └── shapefiles/                                       county boundaries (download, see below)
 ├── code/                        scripts, numbered in the order they should be run
 └── output/                      created by the scripts (not tracked)
 ```
 
 ## Data
 
-The data are not redistributed in this repository. All inputs are publicly available from the original providers, and their use is subject to each provider's terms:
+The merged county-level data used in the paper are included in `data/`, **except the Yale Climate Opinion Maps (YCOM) estimates**. The YCOM data are distributed by the Yale Program on Climate Change Communication (YPCCC) under terms of use that do not permit redistribution, so users download them directly from YPCCC and add them with step 00.
 
-| Data | Variables used | Source |
-|------------------------|------------------------|------------------------|
-| CDC PLACES: Local Data for Better Health (2022 estimates) | Crude and age-adjusted prevalence of the 12 health outcomes | <https://www.cdc.gov/places/index.html> |
-| Yale Climate Opinion Maps (YCOM), 2022 | Five county-level risk perception indicators | <https://climatecommunication.yale.edu/visualizations-data/ycom-us/> |
-| CDC/ATSDR Social Vulnerability Index (SVI), 2022 | 13 social vulnerability indicators (EP\_ variables) | <https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html> |
-| NOAA Storm Events Database, 2022 (main analysis) and 2018–2022 (sensitivity analysis, step 15) | Duration of 8 types of extreme weather | <https://www.ncei.noaa.gov/access/storm-events-database/> |
-| USDA ERS Rural-Urban Continuum Codes, 2023 (sensitivity analysis, step 09b) | Metropolitan (codes 1–3) vs nonmetropolitan (codes 4–9) counties | <https://www.ers.usda.gov/data-products/rural-urban-continuum-codes> |
+| Data | Variables used | Source | Included |
+|------------------------|------------------------|------------------------|------------------------|
+| CDC PLACES: Local Data for Better Health (2022 estimates) | Crude and age-adjusted prevalence of the 12 health outcomes | <https://www.cdc.gov/places/index.html> | Yes (`county_data_2022_public.csv`) |
+| CDC/ATSDR Social Vulnerability Index (SVI), 2022 | 13 social vulnerability indicators (EP\_ variables) | <https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html> | Yes (`county_data_2022_public.csv`) |
+| NOAA Storm Events Database, 2022 (main analysis) and 2018–2022 (step 15) | Duration of 8 types of extreme weather | <https://www.ncei.noaa.gov/access/storm-events-database/> | Yes (`county_data_2022_public.csv`; `NOAA_disaster_9types_county_by_year_2018_2022.csv`) |
+| USDA ERS Rural-Urban Continuum Codes, 2023 (step 09b) | Metropolitan (codes 1–3) vs nonmetropolitan (codes 4–9) counties | <https://www.ers.usda.gov/data-products/rural-urban-continuum-codes> | Yes (`Ruralurbancontinuumcodes2023.csv`) |
+| Yale Climate Opinion Maps (YCOM), 2022 | Five county-level risk perception indicators | <https://climatecommunication.yale.edu/visualizations-data/ycom-us/> | **No** (download, see below) |
 
-To run the code, build `data/county_data_2022.csv` with one row per county and the columns listed in `data/data_dictionary.csv` (values on their original scale):
+### Adding the YCOM estimates (step 00)
 
-1.  Merge the four sources by 5-digit county FIPS code, using the PLACES county list as the base.
-2.  Climate risk perception index (`New_Risk perception index`): the unweighted mean of the five YCOM indicators (personal experience of global warming, perceived harm to future generations, perceived harm to people in the U.S., perceived personal harm and perceived timing of impacts), on their original percentage scale.
-3.  Extreme weather duration, as described in the Methods of the paper: for each Storm Events record, duration is the difference between its begin and end times; durations are summed by county and hazard type. Events reported for National Weather Service forecast zones are assigned to the counties within the zone. Counties with no recorded events have zero hours.
-4.  Keep all counties, including Alaska and Hawaii. Step 01 standardizes the variables over all counties in the file, and every analysis script then excludes Alaska and Hawaii, leaving the 3,109 contiguous U.S. counties used in the models.
+1.  Download the county-level YCOM data from the YCOM website (Data Download tab; same release as above) and save the CSV as `data/YCOM_county.csv`.
+2.  Run `python code/00_add_ycom.py`. It keeps the county rows, takes the five indicators used in the paper (personally experienced the effects of global warming; harm future generations; harm people in the U.S.; harm me personally; timing of harm), computes the climate risk perception index (`New_Risk perception index`, the unweighted mean of the five indicators on their original percentage scale) and merges them with `county_data_2022_public.csv` by FIPS code. The result is `data/county_data_2022.csv`.
+3.  Run `python code/01_prepare_model_data.py` to create `data/county_data_2022_model.csv`.
 
-Then run `python code/01_prepare_model_data.py` to create `data/county_data_2022_model.csv`.
+If YCOM renames a variable, edit `YCOM_COLUMNS` at the top of `00_add_ycom.py`.
 
-### Data for the sensitivity analyses
+### How the county file was assembled
 
-**Urban–rural status (step 09b).** Download the 2023 Rural-Urban Continuum Codes (CSV) from the USDA ERS page above and save it as `data/Ruralurbancontinuumcodes2023.csv`. The script reads the `RUCC_2023` attribute from the long-format file. The 2023 codes use Connecticut's nine planning regions, as do the 2022 analysis data, so all 3,109 counties match.
+`county_data_2022_public.csv` has one row per county (3,144 counties, including Alaska and Hawaii; values on their original scale; columns described in `data/data_dictionary.csv`):
 
-**Multi-year exposure (step 15).** Step 15 needs `data/NOAA_disaster_9types_county_by_year_2018_2022.csv`, with one row per county and year and the columns `FIPS`, `Year` and the eight `*_Disaster_DURATION_HOURS` variables listed in `data/data_dictionary.csv` (hours). It was built from the NOAA Storm Events detail files for 2018–2022 (<https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/>) in a separate processing step:
+1.  The sources were merged by 5-digit county FIPS code, using the PLACES county list as the base. All 2022 sources use the 2022 county units, including Connecticut's nine planning regions (FIPS 09110–09190).
+2.  Extreme weather duration, as described in the Methods of the paper: for each Storm Events record, duration is the difference between its begin and end times; durations are summed by county and hazard type. Events reported for National Weather Service forecast zones are assigned to the counties within the zone. Counties with no recorded events have zero hours.
+3.  Alaska and Hawaii are kept in the file. Step 01 standardizes the variables over all counties in the file, and every analysis script then excludes Alaska and Hawaii, leaving the 3,109 contiguous U.S. counties used in the models.
+
+### Multi-year exposure data (step 15)
+
+`NOAA_disaster_9types_county_by_year_2018_2022.csv` has one row per county and year, with `FIPS`, `Year` and the eight `*_Disaster_DURATION_HOURS` variables (hours). It was built from the NOAA Storm Events detail files for 2018–2022 (<https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/>) in a separate processing step:
 
 1.  Keep land records in the contiguous United States and map NOAA event types to the eight hazard categories (Supplementary Table 2).
 2.  Assign county-coded records (`CZ_TYPE = "C"`) to their county FIPS code. Assign forecast-zone records (`CZ_TYPE = "Z"`) to the counties they overlap in the National Weather Service public forecast zone boundaries, removing small boundary slivers; zones missing from the boundary file are matched to counties by name where possible.
@@ -85,7 +92,7 @@ data/shapefiles/tl_2023_us_county/tl_2023_us_county.shp
                      "sf", "tidyverse", "ragg"))
   ```
 
-- **Python 3** with `pandas` and `numpy` (step 01 only).
+- **Python 3** with `pandas` and `numpy` (steps 00 and 01).
 
 Figures use the Arial font.
 
@@ -95,6 +102,7 @@ Open `climate-health-elastic-net.Rproj` in RStudio, or set the working directory
 
 | Script | What it does | Paper |
 |------------------------|------------------------|------------------------|
+| `00_add_ycom.py` | Adds the YCOM estimates (downloaded separately) to `county_data_2022_public.csv` and computes the climate risk perception index. Writes `county_data_2022.csv`. | Methods |
 | `01_prepare_model_data.py` | Transforms the county data: outcomes → log(prevalence/100) → z-score; SVI and YCOM indicators → proportion → z-score; climate risk perception and weather hours → z-score. z-scores use all counties in the file and the population SD. Writes `county_data_2022_model.csv`. | Methods |
 | `02_fig1_descriptives.R` | County-level distributions | Fig. 1 |
 | `03_supp_fig2_correlations.R` | Pearson correlations, social vulnerability × health outcomes | Supplementary Fig. 2 |
@@ -117,9 +125,11 @@ Notes:
 - Run R in a UTF-8 locale (the default on macOS and Windows). Some column names contain the characters Δ and ².
 - `06_alpha_search.R` also refits the models with the α selected by the grid search. Those refits are a diagnostic only. The main results use α = 0.5 (`05_elastic_net_main.R`).
 
-## Licence
+## Licence and data use
 
-Code: MIT licence (see `LICENSE`). No data are distributed; use of the original data is subject to the terms of each source.
+- **Code:** MIT licence (see `LICENSE`).
+- **Data in `data/`:** compiled from U.S. federal government sources (CDC PLACES, CDC/ATSDR SVI, NOAA Storm Events Database and USDA ERS Rural-Urban Continuum Codes). Please cite the original sources, as listed above and in the paper, when using these files.
+- **YCOM:** not included. Use of the YCOM data is subject to the YPCCC terms of use. The YPCCC bears no responsibility for the analyses or interpretations of the data presented here.
 
 ## Contact
 

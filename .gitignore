@@ -8,8 +8,7 @@
 output/
 # County shapefile (download separately, see README)
 data/shapefiles/
-# County data are not redistributed (build them from the public sources, see README)
+# County files that contain the YCOM estimates are not redistributed (YPCCC terms of use; see README)
 data/county_data_2022.csv
 data/county_data_2022_model.csv
-data/Ruralurbancontinuumcodes2023.csv
-data/NOAA_disaster_9types_county_by_year_2018_2022.csv
+data/YCOM_county.csv

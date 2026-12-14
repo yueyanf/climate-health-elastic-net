@@ -27,12 +27,12 @@ DEPRESSION_AdjPrev,Depression: age-adjusted prevalence among adults (sensitivity
 MHLTH_AdjPrev,Frequent mental distress: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
 COGNITION_AdjPrev,Cognitive disability: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
 SLEEP_AdjPrev,Short sleep duration: age-adjusted prevalence among adults (sensitivity analysis),%,"log(value/100), then z-score",CDC PLACES
-New_Risk perception index,"Climate risk perception index: unweighted mean of five YCOM indicators (experience, future generations, harm to the U.S., personal harm, timing of impacts)",% of adults,z-score,YCOM 2022
-Belief_exp,YCOM: personally experienced global warming (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
-RiskPerceptions_futuregen,YCOM: perceived harm to future generations (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
-RiskPerceptions_harmus,YCOM: perceived harm to people in the U.S. (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
-RiskPerceptions_personal,YCOM: perceived personal harm (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
-RiskPerceptions_timing,YCOM: perceived timing of climate change impacts (used only in step 13),% of adults,"value/100, then z-score",YCOM 2022
+New_Risk perception index,"Climate risk perception index: unweighted mean of five YCOM indicators (experience, future generations, harm to the U.S., personal harm, timing of impacts)",% of adults,z-score,"YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
+Belief_exp,YCOM: personally experienced global warming (used only in step 13),% of adults,"value/100, then z-score","YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
+RiskPerceptions_futuregen,YCOM: perceived harm to future generations (used only in step 13),% of adults,"value/100, then z-score","YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
+RiskPerceptions_harmus,YCOM: perceived harm to people in the U.S. (used only in step 13),% of adults,"value/100, then z-score","YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
+RiskPerceptions_personal,YCOM: perceived personal harm (used only in step 13),% of adults,"value/100, then z-score","YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
+RiskPerceptions_timing,YCOM: perceived timing of climate change impacts (used only in step 13),% of adults,"value/100, then z-score","YCOM 2022 (not in county_data_2022_public.csv; added by step 00)"
 EP_POV150,Persons below 150% of the federal poverty threshold,%,"value/100, then z-score",CDC/ATSDR SVI 2022
 EP_UNEMP,Civilian labor force (16+) unemployed,%,"value/100, then z-score",CDC/ATSDR SVI 2022
 EP_HBURD,"Housing cost burden (income < $75,000, 30%+ of income on housing)",%,"value/100, then z-score",CDC/ATSDR SVI 2022
