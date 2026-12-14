@@ -27,6 +27,8 @@ climate-health-elastic-net/
 │   ├── data_dictionary.csv          description of every column the scripts need
 │   ├── county_data_2022.csv         NOT included (build it, see "Data")
 │   ├── county_data_2022_model.csv   NOT included (created by step 01)
+│   ├── Ruralurbancontinuumcodes2023.csv                  NOT included (download, see below; step 09b)
+│   ├── NOAA_disaster_9types_county_by_year_2018_2022.csv NOT included (build it, see below; step 15)
 │   └── shapefiles/                  county boundaries (download, see below)
 ├── code/                        scripts, numbered in the order they should be run
 └── output/                      created by the scripts (not tracked)
@@ -41,7 +43,8 @@ The data are not redistributed in this repository. All inputs are publicly avail
 | CDC PLACES: Local Data for Better Health (2022 estimates) | Crude and age-adjusted prevalence of the 12 health outcomes | <https://www.cdc.gov/places/index.html> |
 | Yale Climate Opinion Maps (YCOM), 2022 | Five county-level risk perception indicators | <https://climatecommunication.yale.edu/visualizations-data/ycom-us/> |
 | CDC/ATSDR Social Vulnerability Index (SVI), 2022 | 13 social vulnerability indicators (EP\_ variables) | <https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html> |
-| NOAA Storm Events Database, 2022 | Duration of 8 types of extreme weather | <https://www.ncei.noaa.gov/access/storm-events-database/> |
+| NOAA Storm Events Database, 2022 (main analysis) and 2018–2022 (sensitivity analysis, step 15) | Duration of 8 types of extreme weather | <https://www.ncei.noaa.gov/access/storm-events-database/> |
+| USDA ERS Rural-Urban Continuum Codes, 2023 (sensitivity analysis, step 09b) | Metropolitan (codes 1–3) vs nonmetropolitan (codes 4–9) counties | <https://www.ers.usda.gov/data-products/rural-urban-continuum-codes> |
 
 To run the code, build `data/county_data_2022.csv` with one row per county and the columns listed in `data/data_dictionary.csv` (values on their original scale):
 
@@ -51,6 +54,18 @@ To run the code, build `data/county_data_2022.csv` with one row per county and t
 4.  Keep all counties, including Alaska and Hawaii. Step 01 standardizes the variables over all counties in the file, and every analysis script then excludes Alaska and Hawaii, leaving the 3,109 contiguous U.S. counties used in the models.
 
 Then run `python code/01_prepare_model_data.py` to create `data/county_data_2022_model.csv`.
+
+### Data for the sensitivity analyses
+
+**Urban–rural status (step 09b).** Download the 2023 Rural-Urban Continuum Codes (CSV) from the USDA ERS page above and save it as `data/Ruralurbancontinuumcodes2023.csv`. The script reads the `RUCC_2023` attribute from the long-format file. The 2023 codes use Connecticut's nine planning regions, as do the 2022 analysis data, so all 3,109 counties match.
+
+**Multi-year exposure (step 15).** Step 15 needs `data/NOAA_disaster_9types_county_by_year_2018_2022.csv`, with one row per county and year and the columns `FIPS`, `Year` and the eight `*_Disaster_DURATION_HOURS` variables listed in `data/data_dictionary.csv` (hours). It was built from the NOAA Storm Events detail files for 2018–2022 (<https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/>) in a separate processing step:
+
+1.  Keep land records in the contiguous United States and map NOAA event types to the eight hazard categories (Supplementary Table 2).
+2.  Assign county-coded records (`CZ_TYPE = "C"`) to their county FIPS code. Assign forecast-zone records (`CZ_TYPE = "Z"`) to the counties they overlap in the National Weather Service public forecast zone boundaries, removing small boundary slivers; zones missing from the boundary file are matched to counties by name where possible.
+3.  For each county, year and hazard category, sum event durations (end time minus begin time, in hours). Counties with no recorded events have zero hours.
+
+Because this processing differs from that of the main 2022 data, its 2022 values do not reproduce the main 2022 durations exactly; step 15 therefore compares the 2020–2022 mean with 2022 exposure from the same file. Earlier years use Connecticut's former counties, so Connecticut is excluded in step 15 (3,100 counties).
 
 ### County boundaries (needed only for the maps)
 
@@ -76,7 +91,7 @@ Figures use the Arial font.
 
 ## How to run
 
-Open `climate-health-elastic-net.Rproj` in RStudio, or set the working directory to the repository root. Every script reads from `data/` and writes to its own folder in `output/`. Run the scripts in numerical order. Steps 07, 10 and 14 use outputs of earlier steps.
+Open `climate-health-elastic-net.Rproj` in RStudio, or set the working directory to the repository root. Every script reads from `data/` and writes to its own folder in `output/`. Run the scripts in numerical order (`09b` runs after `09`). Steps 07, 10 and 14 use outputs of earlier steps.
 
 | Script | What it does | Paper |
 |------------------------|------------------------|------------------------|
@@ -88,12 +103,14 @@ Open `climate-health-elastic-net.Rproj` in RStudio, or set the working directory
 | `06_alpha_search.R` | Grid search over α | Supplementary Fig. 5, Supplementary Tables 7–8 |
 | `07_fig2_health_burden_maps.R` | Health burden score maps (uses output of 05) | Fig. 2 |
 | `08_sens_unconstrained.R` | Sensitivity analysis without the nonnegativity constraint | Supplementary Table 9 |
-| `09_sens_census_region.R` | Models refitted within each U.S. Census region (bootstrap intervals) | Supplementary Table 10 |
-| `10_supp_fig6_region_plot.R` | Plot of the region-specific coefficients (uses output of 09) | Supplementary Fig. 6 |
+| `09_sens_census_region.R` | Models refitted within each U.S. Census region (bootstrap intervals) | Supplementary Table 10 (regions) |
+| `09b_sens_urban_rural.R` | Models refitted within metropolitan and nonmetropolitan counties (bootstrap intervals) | Supplementary Table 10 (metropolitan / nonmetropolitan) |
+| `10_supp_fig6_region_plot.R` | Plot of the stratum-specific coefficients: a) regions, b) urban–rural status (uses outputs of 09 and 09b) | Supplementary Fig. 6 |
 | `11_model_fit_domains.R` | Cross-validated R² and comparison of predictor domains | Table 1 (CV R²), Supplementary Table 11 |
 | `12_sens_age_adjusted.R` | Sensitivity analysis with age-adjusted prevalence | Supplementary Tables 12–13 |
 | `13_crp_index_check.R` | Construction and reliability of the climate risk perception index | Supplementary Table 5 |
 | `14_observed_vs_predicted.R` | Agreement between health burden scores and observed prevalence (uses output of 07) | Supplementary Table 14, Supplementary Fig. 7 |
+| `15_sens_multiyear_exposure.R` | Sensitivity analysis with 2020–2022 mean extreme weather exposure | Supplementary Table 15 |
 
 Notes:
 
